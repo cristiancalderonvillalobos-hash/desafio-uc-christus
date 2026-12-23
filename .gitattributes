@@ -1,0 +1,3 @@
+# Git guarda los textos con el mismo fin de línea en cualquier computador
+* text=auto
+*.bat text eol=crlf

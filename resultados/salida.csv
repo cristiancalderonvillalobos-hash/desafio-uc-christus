@@ -1,0 +1,121 @@
+derivacion_id,especialidad,urgencia,explicacion,confianza
+DER-001,Cardiología,Regular,"Regular: «control de rutina por antecedente familiar», sin señales de alarma afirmadas.",alta
+DER-002,Otra,Regular,"Regular: «rinitis alérgica estacional», sin señales de alarma afirmadas.",alta
+DER-003,Salud mental,Regular,"Regular: «Estrés laboral leve», sin señales de alarma afirmadas.",alta
+DER-004,Traumatología,Regular,"Regular: «Control posoperatorio de rodilla a los seis meses», sin señales de alarma afirmadas.",alta
+DER-005,Otra,Preferente,"Preferente: «pérdida progresiva de la audición» limita o cambia, sin riesgo inmediato reconocido.",media
+DER-006,Gastroenterología,Urgente,Urgente por «Vómitos con sangre»: riesgo según la guía. Requiere revisión médica.,alta
+DER-007,Gastroenterología,Preferente,"Preferente: «Dificultad progresiva para tragar alimentos sólidos» limita o cambia, sin riesgo inmediato reconocido.",media
+DER-008,Cardiología,Regular,"Regular: «Control anual de paciente con hipertensión bien controlada», sin señales de alarma afirmadas.",alta
+DER-009,Dermatología,Regular,"Regular: «Verrugas en las manos», sin señales de alarma afirmadas.",alta
+DER-010,Salud mental,Urgente,"Urgente por «quitarse la vida», «plan»: riesgo según la guía. Requiere revisión médica.",alta
+DER-011,Cardiología,Regular,"Regular: «control de rutina por antecedente familiar», sin señales de alarma afirmadas.",alta
+DER-012,Salud mental,Regular,"Regular: «Control de depresión estable con tratamiento», sin señales de alarma afirmadas.",alta
+DER-013,Cardiología,Regular,"Regular: «certificado de aptitud para actividad física», sin señales de alarma afirmadas.",alta
+DER-014,Dermatología,Regular,"Regular: «Verrugas en las manos», sin señales de alarma afirmadas.",alta
+DER-015,Traumatología,Urgente,Urgente por «Fractura expuesta»: riesgo según la guía. Requiere revisión médica.,alta
+DER-016,Traumatología,Preferente,"Preferente: «Dolor de hombro persistente» limita o cambia, sin riesgo inmediato reconocido.",media
+DER-017,Salud mental,Regular,"Regular: «Control de depresión estable con tratamiento», sin señales de alarma afirmadas.",alta
+DER-018,Otra,Regular,"Regular: «rinitis alérgica estacional», sin señales de alarma afirmadas.",alta
+DER-019,Dermatología,Regular,"Regular: «Control de dermatitis atópica estable con crema», sin señales de alarma afirmadas.",alta
+DER-020,Otra,Preferente,"Preferente: «Bocio que creció» limita o cambia, sin riesgo inmediato reconocido.",media
+DER-021,Salud mental,Regular,"Regular: «Control de depresión estable con tratamiento», sin señales de alarma afirmadas.",alta
+DER-022,Dermatología,Regular,"Regular: «Acné leve», sin señales de alarma afirmadas.",alta
+DER-023,Dermatología,Urgente,"Urgente por «Erupción», «fiebre», «ampollas en la boca»: riesgo según la guía. Requiere revisión médica.",alta
+DER-024,Traumatología,Preferente,"Preferente: «Dolor de rodilla derecha con bloqueo» limita o cambia, sin riesgo inmediato reconocido.",media
+DER-025,Gastroenterología,Regular,"Regular: «Control de colon irritable estable», sin señales de alarma afirmadas.",alta
+DER-026,Cardiología,Urgente,"Urgente por «Desmayo», «palpitaciones»: riesgo según la guía. Requiere revisión médica.",alta
+DER-027,Gastroenterología,Urgente,Urgente por «Deposiciones negras»: riesgo según la guía. Requiere revisión médica.,alta
+DER-028,Salud mental,Regular,"Regular: «Estrés laboral leve», sin señales de alarma afirmadas.",alta
+DER-029,Gastroenterología,Regular,"Regular: «Control de colon irritable estable», sin señales de alarma afirmadas.",alta
+DER-030,Salud mental,Preferente,"Preferente: «Ánimo bajo» limita o cambia, sin riesgo inmediato reconocido.",media
+DER-031,Salud mental,Preferente,"Preferente: «Crisis de angustia cada semana» limita o cambia, sin riesgo inmediato reconocido.",media
+DER-032,Salud mental,Regular,"Regular: «Estrés laboral leve», sin señales de alarma afirmadas.",alta
+DER-033,Dermatología,Regular,"Regular: «Control de dermatitis atópica estable con crema», sin señales de alarma afirmadas.",alta
+DER-034,Gastroenterología,Urgente,Urgente por «Vómitos con sangre»: riesgo según la guía. Requiere revisión médica.,alta
+DER-035,Traumatología,Urgente,Urgente por «Fractura expuesta»: riesgo según la guía. Requiere revisión médica.,alta
+DER-036,Otra,Preferente,"Preferente: «Bocio que creció» limita o cambia, sin riesgo inmediato reconocido.",media
+DER-037,Traumatología,Preferente,"Preferente: «Dolor de rodilla izquierda con bloqueo» limita o cambia, sin riesgo inmediato reconocido.",media
+DER-038,Otra,Preferente,"Preferente: «pérdida progresiva de la audición» limita o cambia, sin riesgo inmediato reconocido.",media
+DER-039,Gastroenterología,Urgente,Urgente por «Deposiciones negras»: riesgo según la guía. Requiere revisión médica.,alta
+DER-040,Cardiología,Urgente,"Urgente por «dolor torácico», «opresivo»: riesgo según la guía. Requiere revisión médica.",alta
+DER-041,Traumatología,Regular,"Regular: «Control posoperatorio de rodilla a los ocho meses», sin señales de alarma afirmadas.",alta
+DER-042,Dermatología,Preferente,"Preferente: «Psoriasis extensa» limita o cambia, sin riesgo inmediato reconocido.",media
+DER-043,Cardiología,Urgente,"Urgente por «Desmayo», «palpitaciones»: riesgo según la guía. Requiere revisión médica.",alta
+DER-044,Gastroenterología,Regular,"Regular: «colonoscopía de tamizaje a los 50 años», sin señales de alarma afirmadas.",alta
+DER-045,Otra,Regular,"Regular: «miopía y control de la vista», sin señales de alarma afirmadas.",alta
+DER-046,Cardiología,Preferente,"Preferente: «Soplo cardíaco nuevo en el control» limita o cambia, sin riesgo inmediato reconocido.",media
+DER-047,Dermatología,Regular,"Regular: «Acné leve», sin señales de alarma afirmadas.",alta
+DER-048,Cardiología,Preferente,"Preferente: «palpitaciones frecuentes» limita o cambia, sin riesgo inmediato reconocido.",media
+DER-049,Traumatología,Preferente,"Preferente: «Dolor lumbar con irradiación a la pierna» limita o cambia, sin riesgo inmediato reconocido.",media
+DER-050,Salud mental,Urgente,"Urgente por «quitarse la vida», «plan»: riesgo según la guía. Requiere revisión médica.",alta
+DER-051,Gastroenterología,Preferente,"Preferente: «baja de peso de 4 kg» limita o cambia, sin riesgo inmediato reconocido.",media
+DER-052,Otra,Regular,"Regular: «Control anual de colesterol elevado», sin señales de alarma afirmadas.",alta
+DER-053,Gastroenterología,Preferente,"Preferente: «Dificultad progresiva para tragar alimentos sólidos» limita o cambia, sin riesgo inmediato reconocido.",media
+DER-054,Gastroenterología,Preferente,"Preferente: «baja de peso de 4 kg» limita o cambia, sin riesgo inmediato reconocido.",media
+DER-055,Traumatología,Preferente,"Preferente: «Dolor lumbar con irradiación a la pierna» limita o cambia, sin riesgo inmediato reconocido.",media
+DER-056,Otra,Preferente,"Preferente: «Bocio que creció» limita o cambia, sin riesgo inmediato reconocido.",media
+DER-057,Cardiología,Regular,"Regular: «control de rutina por antecedente familiar», sin señales de alarma afirmadas.",alta
+DER-058,Gastroenterología,Regular,"Regular: «Reflujo ocasional que mejora con la dieta», sin señales de alarma afirmadas.",alta
+DER-059,Cardiología,Regular,"Regular: «Control anual de paciente con hipertensión bien controlada», sin señales de alarma afirmadas.",alta
+DER-060,Dermatología,Urgente,"Urgente por «Erupción», «fiebre», «ampollas en la boca»: riesgo según la guía. Requiere revisión médica.",alta
+DER-061,Dermatología,Preferente,"Preferente: «Lunar que cambió de color y de bordes» limita o cambia, sin riesgo inmediato reconocido.",media
+DER-062,Traumatología,Regular,"Regular: «Molestia leve de codo por trabajo con computador, mejora con reposo», sin señales de alarma afirmadas.",alta
+DER-063,Cardiología,Regular,"Regular: «Control anual de paciente con hipertensión bien controlada», sin señales de alarma afirmadas.",alta
+DER-064,Cardiología,Regular,"Regular: «certificado de aptitud para actividad física», sin señales de alarma afirmadas.",alta
+DER-065,Traumatología,Preferente,"Preferente: «Dolor de hombro persistente» limita o cambia, sin riesgo inmediato reconocido.",media
+DER-066,Salud mental,Preferente,"Preferente: «Crisis de angustia cada semana» limita o cambia, sin riesgo inmediato reconocido.",media
+DER-067,Traumatología,Regular,"Regular: «Esguince de tobillo», sin señales de alarma afirmadas.",alta
+DER-068,Gastroenterología,Urgente,Urgente por «Deposiciones negras»: riesgo según la guía. Requiere revisión médica.,alta
+DER-069,Traumatología,Urgente,Urgente por «Fractura expuesta»: riesgo según la guía. Requiere revisión médica.,alta
+DER-070,Cardiología,Urgente,"Urgente por «dolor torácico», «opresivo»: riesgo según la guía. Requiere revisión médica.",alta
+DER-071,Salud mental,Preferente,"Preferente: «Ánimo bajo» limita o cambia, sin riesgo inmediato reconocido.",media
+DER-072,Dermatología,Regular,"Regular: «Control de dermatitis atópica estable con crema», sin señales de alarma afirmadas.",alta
+DER-073,Otra,Regular,"Regular: «rinitis alérgica estacional», sin señales de alarma afirmadas.",alta
+DER-074,Traumatología,Regular,"Regular: «Dolor de talón al caminar desde hace meses», sin señales de alarma afirmadas.",alta
+DER-075,Traumatología,Regular,"Regular: «Esguince de tobillo», sin señales de alarma afirmadas.",alta
+DER-076,Traumatología,Preferente,"Preferente: «Dolor de rodilla izquierda con bloqueo» limita o cambia, sin riesgo inmediato reconocido.",media
+DER-077,Cardiología,Urgente,"Urgente por «dolor torácico», «opresivo»: riesgo según la guía. Requiere revisión médica.",alta
+DER-078,Cardiología,Preferente,"Preferente: «Soplo cardíaco nuevo en el control» limita o cambia, sin riesgo inmediato reconocido.",media
+DER-079,Otra,Preferente,"Preferente: «pérdida progresiva de la audición» limita o cambia, sin riesgo inmediato reconocido.",media
+DER-080,Gastroenterología,Regular,"Regular: «colonoscopía de tamizaje a los 50 años», sin señales de alarma afirmadas.",alta
+DER-081,Traumatología,Regular,"Regular: «Molestia leve de codo por trabajo con computador, mejora con reposo», sin señales de alarma afirmadas.",alta
+DER-082,Cardiología,Urgente,"Urgente por «Desmayo», «palpitaciones»: riesgo según la guía. Requiere revisión médica.",alta
+DER-083,Traumatología,Regular,"Regular: «Control posoperatorio de rodilla a los ocho meses», sin señales de alarma afirmadas.",alta
+DER-084,Traumatología,Urgente,"Urgente por «pérdida de fuerza», «orina»: riesgo según la guía. Requiere revisión médica.",alta
+DER-085,Salud mental,Preferente,"Preferente: «Crisis de angustia cada semana» limita o cambia, sin riesgo inmediato reconocido.",media
+DER-086,Gastroenterología,Urgente,Urgente por «Vómitos con sangre»: riesgo según la guía. Requiere revisión médica.,alta
+DER-087,Gastroenterología,Preferente,"Preferente: «baja de peso de 4 kg» limita o cambia, sin riesgo inmediato reconocido.",media
+DER-088,Dermatología,Preferente,"Preferente: «Psoriasis extensa» limita o cambia, sin riesgo inmediato reconocido.",media
+DER-089,Traumatología,Urgente,"Urgente por «pérdida de fuerza», «orina»: riesgo según la guía. Requiere revisión médica.",alta
+DER-090,Dermatología,Preferente,"Preferente: «Lunar que cambió de color y de bordes» limita o cambia, sin riesgo inmediato reconocido.",media
+DER-091,Cardiología,Preferente,"Preferente: «Soplo cardíaco nuevo en el control» limita o cambia, sin riesgo inmediato reconocido.",media
+DER-092,Cardiología,Preferente,"Preferente: «Hipertensión que no baja con dos fármacos» limita o cambia, sin riesgo inmediato reconocido.",media
+DER-093,Traumatología,Regular,"Regular: «Dolor de talón al caminar desde hace meses», sin señales de alarma afirmadas.",alta
+DER-094,Dermatología,Regular,"Regular: «Verrugas en las manos», sin señales de alarma afirmadas.",alta
+DER-095,Salud mental,Urgente,"Urgente por «quitarse la vida», «plan»: riesgo según la guía. Requiere revisión médica.",alta
+DER-096,Traumatología,Preferente,"Preferente: «Dolor lumbar con irradiación a la pierna» limita o cambia, sin riesgo inmediato reconocido.",media
+DER-097,Traumatología,Regular,"Regular: «Molestia leve de codo por trabajo con computador, mejora con reposo», sin señales de alarma afirmadas.",alta
+DER-098,Traumatología,Urgente,"Urgente por «pérdida de fuerza», «orina»: riesgo según la guía. Requiere revisión médica.",alta
+DER-099,Gastroenterología,Regular,"Regular: «Reflujo ocasional que mejora con la dieta», sin señales de alarma afirmadas.",alta
+DER-100,Cardiología,Preferente,"Preferente: «palpitaciones frecuentes» limita o cambia, sin riesgo inmediato reconocido.",media
+DER-101,Traumatología,Regular,"Regular: «Dolor de talón al caminar desde hace meses», sin señales de alarma afirmadas.",alta
+DER-102,Otra,Regular,"Regular: «Control anual de colesterol elevado», sin señales de alarma afirmadas.",alta
+DER-103,Salud mental,Preferente,"Preferente: «Ánimo bajo» limita o cambia, sin riesgo inmediato reconocido.",media
+DER-104,Dermatología,Preferente,"Preferente: «Psoriasis extensa» limita o cambia, sin riesgo inmediato reconocido.",media
+DER-105,Cardiología,Preferente,"Preferente: «Hipertensión que no baja con dos fármacos» limita o cambia, sin riesgo inmediato reconocido.",media
+DER-106,Cardiología,Regular,"Regular: «certificado de aptitud para actividad física», sin señales de alarma afirmadas.",alta
+DER-107,Traumatología,Preferente,"Preferente: «Dolor de hombro persistente» limita o cambia, sin riesgo inmediato reconocido.",media
+DER-108,Dermatología,Regular,"Regular: «Acné leve», sin señales de alarma afirmadas.",alta
+DER-109,Dermatología,Preferente,"Preferente: «Lunar que cambió de color y de bordes» limita o cambia, sin riesgo inmediato reconocido.",media
+DER-110,Gastroenterología,Preferente,"Preferente: «Dificultad progresiva para tragar alimentos sólidos» limita o cambia, sin riesgo inmediato reconocido.",media
+DER-111,Otra,Regular,"Regular: «miopía y control de la vista», sin señales de alarma afirmadas.",alta
+DER-112,Otra,Regular,"Regular: «Control anual de colesterol elevado», sin señales de alarma afirmadas.",alta
+DER-113,Gastroenterología,Regular,"Regular: «colonoscopía de tamizaje a los 50 años», sin señales de alarma afirmadas.",alta
+DER-114,Otra,Regular,"Regular: «miopía y control de la vista», sin señales de alarma afirmadas.",alta
+DER-115,Cardiología,Preferente,"Preferente: «palpitaciones frecuentes» limita o cambia, sin riesgo inmediato reconocido.",media
+DER-116,Gastroenterología,Regular,"Regular: «Reflujo ocasional que mejora con la dieta», sin señales de alarma afirmadas.",alta
+DER-117,Gastroenterología,Regular,"Regular: «Control de colon irritable estable», sin señales de alarma afirmadas.",alta
+DER-118,Dermatología,Urgente,"Urgente por «Erupción», «fiebre», «ampollas en la boca»: riesgo según la guía. Requiere revisión médica.",alta
+DER-119,Traumatología,Regular,"Regular: «Esguince de tobillo», sin señales de alarma afirmadas.",alta
+DER-120,Cardiología,Preferente,"Preferente: «Hipertensión que no baja con dos fármacos» limita o cambia, sin riesgo inmediato reconocido.",media

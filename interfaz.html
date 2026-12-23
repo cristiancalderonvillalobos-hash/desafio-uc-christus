@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisión de derivaciones</title>
+<style>
+  :root { --fondo:#f4f6f8; --caja:#fff; --texto:#1c2430; --suave:#5b6675; --borde:#d8dee6; --acento:#1d5fbf;
+          --urg:#b3261e; --rev:#7a3fb0; --pref:#96600a; --reg:#2c6e49; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fondo:#14181f; --caja:#1d232c; --texto:#e8ecf2; --suave:#a3adbb; --borde:#333c49; --acento:#7fb0ff;
+            --urg:#ff8a80; --rev:#c9a0f0; --pref:#f0bd66; --reg:#85cfa4; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.45 "Segoe UI",system-ui,sans-serif; background:var(--fondo); color:var(--texto); }
+  main { max-width:1000px; margin:0 auto; padding:20px 16px 60px; }
+  h1 { font-size:22px; margin:0 0 2px; }
+  p.sub { margin:0 0 16px; color:var(--suave); }
+  .caja { background:var(--caja); border:1px solid var(--borde); border-radius:10px; padding:14px; }
+  button, select, textarea, input, .boton { font:inherit; color:inherit; background:var(--caja);
+          border:1px solid var(--borde); border-radius:7px; padding:6px 11px; }
+  button, .boton { cursor:pointer; text-decoration:none; display:inline-block; }
+  button.principal { background:var(--acento); border-color:var(--acento); color:var(--caja); font-weight:600; }
+  :focus-visible { outline:3px solid var(--acento); outline-offset:2px; }
+  textarea { width:100%; min-height:70px; resize:vertical; }
+  .fila { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:8px; }
+  .resumen { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin:14px 0; }
+  .resumen b { display:block; font-size:26px; }
+  .resumen span { color:var(--suave); font-size:13px; }
+  .filtros button[aria-pressed="true"] { border-color:var(--acento); color:var(--acento); font-weight:600; }
+  #aviso { min-height:22px; margin:10px 0; font-weight:600; }
+  #aviso.error { color:var(--urg); }
+  article { margin-bottom:10px; border-left:6px solid var(--c); }
+  article.nueva { outline:2px solid var(--acento); }
+  .cabecera { display:flex; flex-wrap:wrap; gap:8px; align-items:baseline; }
+  .etiqueta { color:var(--c); border:1px solid var(--c); border-radius:20px; padding:0 10px; font-weight:700;
+              font-size:13px; }
+  .meta { color:var(--suave); font-size:13px; }
+  article p { margin:8px 0 0; }
+  .motivo { font-size:13px; color:var(--suave); }
+  details { margin-top:6px; font-size:14px; }
+  summary { cursor:pointer; color:var(--acento); }
+  .decision { border-top:1px solid var(--borde); margin-top:10px; padding-top:10px; }
+  .hecha { font-weight:600; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Revisión de derivaciones</h1>
+  <p class="sub">El sistema propone y usted decide. Datos ficticios; no es una indicación médica.</p>
+
+  <section class="caja" aria-label="Ingresar derivaciones">
+    <label for="texto">Nueva derivación</label>
+    <textarea id="texto" placeholder="Pegue aquí el texto de la derivación"></textarea>
+    <div class="fila">
+      <button class="principal" id="proponer">Proponer</button>
+      <label class="boton" for="archivo">Cargar CSV…</label>
+      <input type="file" id="archivo" accept=".csv,text/csv" hidden>
+      <a class="boton" href="/api/descarga" download="decisiones.csv">Descargar decisiones</a>
+    </div>
+  </section>
+
+  <section class="resumen" id="resumen" aria-label="Resumen de pendientes"></section>
+
+  <div class="fila filtros" id="filtros">
+    <button data-filtro="pendientes" aria-pressed="true">Pendientes</button>
+    <button data-filtro="medico" aria-pressed="false">Para médico revisor</button>
+    <button data-filtro="decididas" aria-pressed="false">Decididas</button>
+    <button data-filtro="todas" aria-pressed="false">Todas</button>
+    <label for="especialidad" class="meta">Especialidad</label>
+    <select id="especialidad"><option value="">Todas</option></select>
+  </div>
+
+  <div id="aviso" role="status" aria-live="polite"></div>
+  <div id="lista"></div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const COLOR = {"Urgente":"var(--urg)", "Revisión humana":"var(--rev)", "Preferente":"var(--pref)", "Regular":"var(--reg)"};
+let datos = {items:[], especialidades:[], urgencias:[]};
+let filtro = "pendientes", destacada = null;
+const borradores = new Map();  // selecciones aún no confirmadas
+
+function crear(tag, texto, clase) {  // siempre textContent: el texto de una derivación nunca se interpreta
+  const e = document.createElement(tag);
+  if (texto !== undefined) e.textContent = texto;
+  if (clase) e.className = clase;
+  return e;
+}
+
+function avisar(mensaje, error) {
+  $("aviso").textContent = mensaje;
+  $("aviso").className = error ? "error" : "";
+}
+
+async function pedir(ruta, cuerpo) {
+  const opciones = cuerpo ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(cuerpo)} : {};
+  let respuesta;
+  try { respuesta = await fetch(ruta, opciones); }
+  catch { throw new Error("No hay conexión con el programa. Verifique que app.py siga abierto."); }
+  const json = await respuesta.json();
+  if (!respuesta.ok) throw new Error(json.error || "Error");
+  return json;
+}
+
+async function actualizar() {
+  datos = await pedir("/api/lote");
+  const sel = $("especialidad");
+  if (sel.options.length === 1) datos.especialidades.forEach(e => sel.add(new Option(e, e)));
+  dibujar();
+}
+
+function dibujarResumen() {
+  const pendientes = datos.items.filter(i => !i.decision);
+  const cifras = [
+    ["Urgentes pendientes", pendientes.filter(i => i.urgencia === "Urgente").length],
+    ["En revisión humana", pendientes.filter(i => i.urgencia === "Revisión humana").length],
+    ["Pendientes en total", pendientes.length],
+    ["Decididas", datos.items.length - pendientes.length],
+  ];
+  $("resumen").replaceChildren(...cifras.map(([nombre, n]) => {
+    const c = crear("div", undefined, "caja");
+    c.append(crear("b", String(n)), crear("span", nombre));
+    return c;
+  }));
+}
+
+function selector(opciones, valor, etiqueta) {
+  const s = crear("select");
+  s.setAttribute("aria-label", etiqueta);
+  if (!opciones.includes(valor)) s.add(new Option("Elegir urgencia…", ""));
+  opciones.forEach(o => s.add(new Option(o, o)));
+  s.value = opciones.includes(valor) ? valor : "";
+  return s;
+}
+
+function tarjeta(item) {
+  const art = crear("article", undefined, "caja" + (item.clave === destacada ? " nueva" : ""));
+  art.style.setProperty("--c", COLOR[item.urgencia]);
+
+  const cab = crear("div", undefined, "cabecera");
+  cab.append(crear("span", item.urgencia, "etiqueta"), crear("strong", item.derivacion_id),
+             crear("span", item.especialidad),
+             crear("span", "confianza " + item.confianza + (item.edad_rango ? " · edad " + item.edad_rango : ""), "meta"));
+  art.append(cab, crear("p", item.explicacion));
+  if (item.motivos.length) art.append(crear("p", "Motivo de revisión: " + item.motivos.join(" | "), "motivo"));
+
+  const det = crear("details");
+  det.append(crear("summary", "Ver texto (datos personales ocultos)"), crear("p", item.texto || "(sin texto)"));
+  art.append(det);
+
+  const d = item.decision, previo = borradores.get(item.clave) || {};
+  const esp = selector(datos.especialidades, previo.esp || d?.especialidad_final || item.especialidad,
+                       "Especialidad final de " + item.derivacion_id);
+  const urg = selector(datos.urgencias, previo.urg || d?.urgencia_final || item.urgencia,
+                       "Urgencia final de " + item.derivacion_id);
+  const boton = crear("button", d ? "Cambiar decisión" : "Confirmar", "principal");
+  let rebajaConfirmada = false;
+  const alCambiar = () => {
+    borradores.set(item.clave, {esp: esp.value, urg: urg.value});
+    rebajaConfirmada = false;
+    boton.textContent = d ? "Cambiar decisión" : "Confirmar";
+  };
+  esp.onchange = urg.onchange = alCambiar;
+  boton.onclick = async () => {
+    if (!urg.value) return avisar("Elija la urgencia de " + item.derivacion_id + " antes de confirmar.", true);
+    // Bajar a Regular algo marcado con prioridad alta pide un segundo clic.
+    if (urg.value === "Regular" && item.prioridad <= 2 && !rebajaConfirmada) {
+      rebajaConfirmada = true;
+      boton.textContent = "Sí, dejar como Regular";
+      return avisar(item.derivacion_id + " fue marcada como urgente o dudosa. Pulse otra vez para dejarla Regular.", true);
+    }
+    boton.disabled = true;
+    try {
+      await pedir("/api/decision", {clave:item.clave, especialidad:esp.value, urgencia:urg.value});
+      borradores.delete(item.clave);
+      await actualizar();
+      avisar("Guardado: " + item.derivacion_id + " como " + urg.value + ", " + esp.value + ".");
+    } catch (e) { avisar(e.message, true); boton.disabled = false; }
+  };
+
+  const fila = crear("div", undefined, "fila decision");
+  if (d) fila.append(crear("span", `Decisión (${d.estado}): ${d.urgencia_final}, ${d.especialidad_final}`, "hecha"));
+  fila.append(esp, urg, boton);
+  art.append(fila);
+  return art;
+}
+
+function dibujar() {
+  dibujarResumen();
+  const esp = $("especialidad").value;
+  const visibles = datos.items.filter(i =>
+    (!esp || i.especialidad === esp) &&
+    (filtro === "todas" || (filtro === "decididas" ? i.decision : !i.decision)) &&
+    (filtro !== "medico" || i.requiere_revision));
+  $("lista").replaceChildren(...(visibles.length ? visibles.map(tarjeta)
+                                                 : [crear("p", "No hay derivaciones en esta vista.", "meta")]));
+}
+
+function marcarFiltro(nombre) {
+  filtro = nombre;
+  [...$("filtros").querySelectorAll("button")].forEach(x => x.setAttribute("aria-pressed", x.dataset.filtro === nombre));
+}
+
+$("filtros").onclick = e => {
+  if (!e.target.dataset.filtro) return;
+  marcarFiltro(e.target.dataset.filtro);
+  destacada = null;
+  dibujar();
+};
+$("especialidad").onchange = dibujar;
+
+$("proponer").onclick = async () => {
+  if (!$("texto").value.trim()) return avisar("Escriba o pegue una derivación primero.", true);
+  try {
+    const r = await pedir("/api/texto", {texto: $("texto").value});
+    $("texto").value = "";
+    destacada = r.clave;
+    marcarFiltro("pendientes");
+    $("especialidad").value = "";
+    await actualizar();
+    const item = datos.items.find(i => i.clave === r.clave);
+    avisar("Propuesta: " + item.urgencia + ", " + item.especialidad + ". Queda destacada en la lista.");
+    document.querySelector("article.nueva")?.scrollIntoView({block:"center"});
+  } catch (e) { avisar(e.message, true); }
+};
+
+$("archivo").onchange = async e => {
+  const archivo = e.target.files[0];
+  if (!archivo) return;
+  const bytes = await archivo.arrayBuffer();
+  let contenido;
+  try { contenido = new TextDecoder("utf-8", {fatal:true}).decode(bytes); }
+  catch { contenido = new TextDecoder("windows-1252").decode(bytes); }  // CSV guardado desde Excel
+  try {
+    const r = await pedir("/api/csv", {contenido});
+    borradores.clear();
+    destacada = null;
+    await actualizar();
+    avisar("Se cargaron " + r.cargadas + " derivaciones.");
+  } catch (err) { avisar(err.message, true); }
+  e.target.value = "";
+};
+
+actualizar().catch(e => avisar(e.message, true));
+</script>
+</body>
+</html>

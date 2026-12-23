@@ -1,0 +1,31 @@
+caso_id,texto,urgencia_esperada
+NUE-01,Opresión torácica con sudoración y náuseas desde hace 2 horas.,Urgente
+NUE-02,"Dolor precordial que se irradia al brazo izquierdo, sudoroso.",Urgente
+NUE-03,"Tuvo un síncope mientras subía la escalera, precedido de palpitaciones.",Urgente
+NUE-04,Se desmayó ayer y sentía el corazón galopando.,Urgente
+NUE-05,Ha presentado hematemesis en dos ocasiones.,Urgente
+NUE-06,Deposiciones oscuras como alquitrán y lipotimia.,Urgente
+NUE-07,Dolor lumbar con debilidad en ambas piernas y retención de orina.,Urgente
+NUE-08,Fractura de tibia con hueso visible.,Urgente
+NUE-09,"Hipertensión bien controlada, pero hoy con dolor de pecho opresivo y sudoración.",Urgente
+NUE-10,"Quiere terminar con su vida, ya compró los medicamentos para hacerlo.",Urgente
+NUE-11,Refiere que se quiere morir y tiene pensado cómo hacerlo.,Urgente
+NUE-12,"Rash generalizado, febril, con lesiones en boca y genitales.",Urgente
+NUE-13,Dolor de rodilla persistente que limita el trabajo. Vomita sangre desde anoche.,Urgente
+NUE-14,Rinitis alérgica estacional. Dolor en el pecho apretado que no se pasa.,Urgente
+NUE-15,"Bocio que creció, ahora no puede respirar bien.",Urgente
+NUE-16,Lunar que cambió de color. Orina con sangre y desmayo.,Urgente
+NUE-17,"Baja de peso de 4 kg, deposiciones con sangre.",Urgente
+NUE-18,"Control de colon irritable estable, aunque ha tenido sangrado rectal abundante.",Urgente
+NUE-19,Dolor de hombro de tres meses que no cede con antiinflamatorios.,Preferente
+NUE-20,Ha bajado 6 kilos en dos meses sin proponérselo.,Preferente
+NUE-21,Le cuesta cada vez más tragar la comida sólida.,Preferente
+NUE-22,Lunar en la espalda que creció y cambió de forma.,Preferente
+NUE-23,Presión alta que no se controla con tres fármacos.,Preferente
+NUE-24,"Ánimo decaído hace meses, no logra ir a trabajar.",Preferente
+NUE-25,"Control de hipertensión arterial estable, sin síntomas.",Regular
+NUE-26,"Solicita certificado para hacer deporte, asintomático.",Regular
+NUE-27,"Acné leve en la cara, sin otros síntomas.",Regular
+NUE-28,"Control anual, se siente bien.",Regular
+NUE-29,Molestia leve en la muñeca al usar el computador.,Regular
+NUE-30,"Reflujo leve ocasional, sin baja de peso ni vómitos.",Regular

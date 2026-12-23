@@ -1,0 +1,4 @@
+# Solo para notebook_scrum.ipynb. El componente, la evaluación, las pruebas y la página no necesitan instalar nada.
+pandas
+matplotlib
+notebook

@@ -1,0 +1,10 @@
+# Archivos temporales de Python y Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Se crean al usar la página o el notebook; no son parte de la entrega
+resultados/decisiones.csv
+resultados_notebook/

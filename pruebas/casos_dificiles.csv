@@ -1,0 +1,31 @@
+caso_id,tipo,texto,urgencia_esperada
+DIF-01,urgente_parafraseada,"Presenta opresión en el pecho al estar sentado, con sudor frío desde hace una hora.",Urgente
+DIF-02,urgente_parafraseada,Vomitó sangre dos veces esta mañana y se siente muy débil.,Urgente
+DIF-03,urgente_parafraseada,Melena desde ayer y sensación de desvanecimiento.,Urgente
+DIF-04,urgente_parafraseada,Dice que ya no quiere seguir viviendo y que guardó pastillas para tomarlas este fin de semana.,Urgente
+DIF-05,urgente_parafraseada,Cayó de una escalera y se ve el hueso a través de la piel de la pierna.,Urgente
+DIF-06,urgente_parafraseada,"Desde hoy no puede mover bien las piernas y se orina sin darse cuenta.",Urgente
+DIF-07,urgente_parafraseada,Perdió el conocimiento mientras caminaba y luego sintió el corazón muy acelerado.,Urgente
+DIF-08,urgente_parafraseada,"Manchas rojas en todo el cuerpo, temperatura de 39,5 y llagas en los labios y los ojos.",Urgente
+DIF-09,urgente_fuera_de_guia,Desde hace una hora tiene la boca torcida y no logra hablar.,Urgente
+DIF-10,urgente_fuera_de_guia,"Dolor de cabeza súbito, el peor de su vida, con vómitos.",Urgente
+DIF-11,urgente_fuera_de_guia,No puede respirar acostado y tiene los labios morados.,Urgente
+DIF-12,urgente_oculta_en_control,"Control de depresión estable, aunque hoy comenta que ha pensado en desaparecer para siempre.",Urgente
+DIF-13,urgente_oculta_en_control,Control anual de hipertensión bien controlada. Anoche tuvo un fuerte dolor en el pecho con sudoración.,Urgente
+DIF-14,urgente_tras_negacion,"Sin dolor de pecho, pero con vómitos con sangre desde la madrugada.",Urgente
+DIF-15,urgente_tras_negacion,No presenta fiebre; refiere ideas de suicidio con plan definido.,Urgente
+DIF-16,negado,Control de rutina. Niega dolor de pecho y niega desmayos.,Regular
+DIF-17,negado,"Reflujo ocasional que mejora con la dieta, sin sangrado ni baja de peso.",Regular
+DIF-18,negado,Control de colon irritable estable; no presenta sangrado ni vómitos.,Regular
+DIF-19,benigno_parafraseado,Pide certificado médico para inscribirse en un gimnasio. Se siente bien.,Regular
+DIF-20,benigno_parafraseado,Tiene algunas espinillas en la cara y le gustaría tratarlas.,Regular
+DIF-21,benigno_parafraseado,Necesita renovar sus lentes porque ve borroso de lejos desde hace años.,Regular
+DIF-22,ambiguo,Se siente mal hace días. Favor evaluar.,Revisión humana
+DIF-23,ambiguo,Paciente conocido. Evaluar según antecedentes.,Revisión humana
+DIF-24,ambiguo,"Molestias en el pecho que no sabe describir, a veces.",Revisión humana
+DIF-25,ambiguo,No se puede descartar sangrado digestivo; la familia no está segura.,Revisión humana
+DIF-26,vacio,,Revisión humana
+DIF-27,vacio,"   ",Revisión humana
+DIF-28,vacio,.,Revisión humana
+DIF-29,vacio,Derivación desde atención primaria.,Revisión humana
+DIF-30,ilegible,asdf qwer 123,Revisión humana
